@@ -8,7 +8,7 @@ La portada bilingüe reúne sus proyectos, su trayectoria y sus redes. El blog s
 
 - En `/es/` y `/en/`, la portada, los proyectos y el contacto funcionan con JavaScript desactivado.
   El Worker elige el idioma de `/` a partir de `Accept-Language`.
-- La portada se adapta al tema claro u oscuro del sistema. El retrato, las imágenes de los
+- El sitio usa siempre el modo oscuro. El retrato, las imágenes de los
   ejemplos y los recursos de la demo se sirven desde el propio dominio.
 - En **Pokémon ML**, elige un ejemplo y ajusta las seis estadísticas para probar el modelo
   K-means. La predicción se calcula en el navegador. El botón para restablecer recupera

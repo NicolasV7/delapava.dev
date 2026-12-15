@@ -23,6 +23,8 @@ const navigation = [['work', t.work], ['history', t.history], ['contact', t.cont
 <html lang={language}>
   <head>
     <meta charset="utf-8" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#151614" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{t.title}</title>
     <meta name="description" content={t.description} />
@@ -46,7 +48,6 @@ const navigation = [['work', t.work], ['history', t.history], ['contact', t.cont
     <link rel="alternate" hreflang="es" href={new URL('/es/', Astro.site)} />
     <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="color-scheme" content="light dark" />
   </head>
   <body id="home">
     <a class="skip" href="#main">{t.skip}</a>

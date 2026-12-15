@@ -3,38 +3,23 @@
 @import './classifier.css';
 
 :root {
-  color-scheme: light dark;
-  --paper: #fbfbf9;
-  --ink: #181916;
-  --text: #41423f;
-  --secondary: #666863;
-  --line: #d9dad5;
-  --underline: #aaada5;
-  --hover: #efefeb;
-  --cluster: #155e66;
-  --dots: #c2c4bf;
-  --shade: rgb(15 16 15 / 40%);
+  color-scheme: only dark;
+  --paper: #151614;
+  --ink: #f3f3ef;
+  --text: #cdceca;
+  --secondary: #aaaca5;
+  --line: #393b37;
+  --underline: #676a63;
+  --hover: #242522;
+  --cluster: #93cace;
+  --dots: #535650;
+  --shade: rgb(0 0 0 / 65%);
   --serif: 'Times New Roman', Times, 'Liberation Serif', serif;
   --sans: 'Helvetica Neue', Arial, sans-serif;
   --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   --gutter: clamp(1.25rem, 6vw, 5rem);
   --section: clamp(3.2rem, 6.8vw, 5.65rem);
   --inset: clamp(1.2rem, 3.5vw, 2rem);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #151614;
-    --ink: #f3f3ef;
-    --text: #cdceca;
-    --secondary: #aaaca5;
-    --line: #393b37;
-    --underline: #676a63;
-    --hover: #242522;
-    --cluster: #93cace;
-    --dots: #535650;
-    --shade: rgb(0 0 0 / 65%);
-  }
 }
 
 * { box-sizing: border-box; }

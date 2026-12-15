@@ -5,8 +5,9 @@
 Nicolas aprobó una portada más profesional, plana y tranquila. Se conservan el español
 de Colombia, el inglés y la negociación de idioma.
 
-- Fondo neutro, texto casi negro, grises y separadores finos. Conservar la preferencia
-  de color del sistema. Sin tarjetas, sombras, fondos ilustrados, sonido ni animaciones.
+- Modo oscuro fijo, con fondo carbón, texto claro y separadores finos. Se mantiene
+  al cambiar la preferencia del sistema. Sin selector de tema, tarjetas, sombras,
+  fondos ilustrados, sonido ni animaciones.
 - Cabecera compacta con enlaces directos a las secciones y al otro idioma. La portada
   presenta el nombre, la especialidad, una nota en primera persona y los enlaces de
   contacto. El retrato de GitHub en blanco y negro lleva la ubicación y la hora local.
@@ -17,8 +18,9 @@ de Colombia, el inglés y la negociación de idioma.
 - La demo de Pokémon ML contiene las imágenes fijas de la serie y una nube de datos
   en tres dimensiones. Three.js se carga al abrir la demo. Solo el usuario gira la vista.
 - CSS desde `src/styles/global.css` y un único script de entrada externo.
-  Revisar ambos idiomas y temas, anclas, teclado y la alternativa sin JS a 320,
-  390, 820 y 1280 px como mínimo. Mostrar el resultado antes del commit.
+  Revisar ambos idiomas, anclas, teclado y la alternativa sin JS a 320, 390, 820
+  y 1280 px como mínimo. Comprobar que la página siga oscura con el sistema en modo
+  claro. Mostrar el resultado antes del commit.
 
 ## Archivo de la referencia mínima de octubre de 2026
 
