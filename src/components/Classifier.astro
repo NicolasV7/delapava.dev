@@ -1,0 +1,112 @@
+---
+import { getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import { links, texts, type Language } from '../content/landing';
+import gengar from '../assets/pokedex/gengar.png';
+import pikachu from '../assets/pokedex/pikachu.png';
+import blastoise from '../assets/pokedex/blastoise.png';
+import mewtwo from '../assets/pokedex/mewtwo.png';
+import snorlax from '../assets/pokedex/snorlax.png';
+import bulbasaur from '../assets/pokedex/bulbasaur.png';
+import charmander from '../assets/pokedex/charmander.png';
+import squirtle from '../assets/pokedex/squirtle.png';
+
+interface Props { language: Language }
+const { language } = Astro.props;
+const es = language === 'es';
+const features = es
+  ? ['Salud', 'Ataque', 'Defensa', 'Ataque esp.', 'Defensa esp.', 'Velocidad']
+  : ['HP', 'Attack', 'Defense', 'Sp. attack', 'Sp. defense', 'Speed'];
+// Examples and cluster sizes from models/pokedex_cluster.csv.
+const examples = [
+  { name: 'Gengar', image: gengar, stats: [60, 65, 60, 130, 75, 110] },
+  { name: 'Pikachu', image: pikachu, stats: [35, 55, 40, 50, 50, 90] },
+  { name: 'Blastoise', image: blastoise, stats: [79, 83, 100, 85, 105, 78] },
+  { name: 'Mewtwo', image: mewtwo, stats: [106, 110, 90, 154, 90, 130] },
+  { name: 'Snorlax', image: snorlax, stats: [160, 110, 65, 65, 110, 30] },
+  { name: 'Bulbasaur', image: bulbasaur, stats: [45, 49, 49, 65, 65, 45] },
+  { name: 'Charmander', image: charmander, stats: [39, 52, 43, 60, 50, 65] },
+  { name: 'Squirtle', image: squirtle, stats: [44, 48, 65, 50, 64, 43] },
+];
+const pictures = await Promise.all(examples.map(({ image }) => getImage({ src: image, width: 100, format: 'webp', quality: 92 })));
+// Each comparison highlights a rounded group mean against the same mean for the full dataset.
+const groups = [
+  { size: 281, es: 'En promedio, las seis estadísticas suman 302 puntos. La media global es 435.', en: 'The six stats add up to 302 points on average, compared with 435 overall.' },
+  { size: 103, es: 'La defensa promedio es de 123 puntos, frente a 74 en el conjunto completo.', en: 'Defense averages 123 points in this group, compared with 74 overall.' },
+  { size: 118, es: 'El ataque especial promedia 121 puntos, frente a 73 en el conjunto completo.', en: 'Special attack averages 121 points in this group, compared with 73 overall.' },
+  { size: 113, es: 'La salud promedio es de 102 puntos, frente a 69 en el conjunto completo.', en: 'HP averages 102 points in this group, compared with 69 overall.' },
+  { size: 185, es: 'La velocidad promedio es de 94 puntos, frente a 68 en el conjunto completo.', en: 'Speed averages 94 points in this group, compared with 68 overall.' },
+];
+---
+<dialog id="classifier" aria-labelledby="classifier-heading">
+  <header class="lab-header">
+    <h2 id="classifier-heading">Pokémon ML</h2>
+    <button class="icon-button" data-close aria-label={es ? 'Cerrar' : 'Close'}><Icon name="close" /></button>
+  </header>
+  <p class="lab-intro">{es
+    ? 'Elige un Pokémon y cambia sus estadísticas para ver a cuál de los cinco grupos lo asigna K-means.'
+    : 'Choose a Pokémon and adjust its stats to see which of five groups K-means assigns it to.'}</p>
+  <div class="lab">
+    <div class="analysis">
+      <div class="species" role="radiogroup" aria-label={es ? 'Pokémon de referencia' : 'Example Pokémon'}>
+        {examples.map(({ name, stats }, index) => (
+          <label title={name}>
+            <input type="radio" name="species" value={name} data-stats={stats.join(',')} checked={index === 0} />
+            <img width="42" height="42" loading="lazy" src={pictures[index].src} alt={name} />
+          </label>
+        ))}
+      </div>
+      <div class="specimen">
+        <strong>{examples[0].name}</strong>
+        <button type="button" class="reset" aria-label={es ? 'Restablecer estadísticas y vista' : 'Reset stats and view'}>
+          <Icon name="rotate" />{es ? 'Restablecer' : 'Reset'}
+        </button>
+      </div>
+      {features.map((feature, i) => (
+        <label class="feature">
+          {feature}
+          <input type="range" min="1" max="255" value={examples[0].stats[i]} aria-label={feature} />
+          <span aria-hidden="true">{examples[0].stats[i]}</span>
+        </label>
+      ))}
+      <div class="prediction" role="status" aria-atomic="true">
+        {groups.map((group, index) => (
+          <div hidden={index !== 4}>
+            <p>
+              <strong>{es ? 'Grupo' : 'Group'} {index}</strong>
+              {es ? `${group.size} de 800 registros` : `${group.size} of 800 records`}
+            </p>
+            <span>{es ? group.es : group.en}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+    <figure class="chart">
+      <img class="static-plot" src={`/${language}/pokemon-ml.svg`} loading="lazy" width="440" height="410"
+        alt={es ? 'Grupo 4 de Gengar en el conjunto original' : 'Gengar’s group 4 in the original dataset'} />
+      <div class="interactive-plot" hidden>
+        <svg class="plot" viewBox="0 0 440 346" role="img"
+          aria-label={es ? 'Ataque, defensa y velocidad de los 800 registros' : 'Attack, defense and speed of all 800 records'}>
+          <path class="grid" />
+          <path class="axes" />
+          <path class="others" />
+          <path class="cluster" />
+          <circle class="marker" r="8" />
+          {[1, 2, 5].map((index) => <text text-anchor="middle">{features[index]}</text>)}
+        </svg>
+        <div class="plot-controls">
+          <button type="button" class="icon-button" aria-label={es ? 'Girar a la izquierda' : 'Rotate left'}><Icon name="arrow" /></button>
+          <span>{es ? 'Girar vista 3D' : 'Rotate 3D view'}</span>
+          <button type="button" class="icon-button" aria-label={es ? 'Girar a la derecha' : 'Rotate right'}><Icon name="arrow" /></button>
+        </div>
+      </div>
+      <figcaption>{es
+        ? 'El gráfico muestra tres de las seis estadísticas. El círculo marca tu selección y los puntos más grandes, su grupo.'
+        : 'The plot shows three of the six stats. The ring marks your selection and the highlighted dots show its group.'}</figcaption>
+    </figure>
+  </div>
+  <footer class="lab-footer">
+    <a href={links.github + '/pokemon-ml/tree/main/models'}>{es ? 'Modelo y datos' : 'Model and data'}<Icon name="external" /></a>
+    <a href={links.pokedex}>{texts[language].credits}<Icon name="external" /></a>
+  </footer>
+</dialog>

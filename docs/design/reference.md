@@ -1,17 +1,41 @@
-# Referencia de diseño: landing mínima
+# Referencia visual de delapava.dev
+
+## Diseño aprobado el 15 de diciembre de 2026
+
+Nicolas aprobó una portada más profesional, plana y tranquila. Se conservan el español
+de Colombia, el inglés y la negociación de idioma.
+
+- Fondo neutro, texto casi negro, grises y separadores finos. Conservar la preferencia
+  de color del sistema. Sin tarjetas, sombras, fondos ilustrados, sonido ni animaciones.
+- Cabecera compacta con enlaces directos a las secciones y al otro idioma. La portada
+  presenta el nombre, la especialidad, una nota en primera persona y los enlaces de
+  contacto. El retrato de GitHub en blanco y negro lleva la ubicación y la hora local.
+- Tipografías instaladas en el sistema. Serif para nombre y títulos, sans serif para leer.
+  Ancho máximo de 1040 px. En celular, retrato pequeño y filas de una columna.
+- Proyectos con acceso al código y descripción concreta, experiencia, publicaciones
+  y reconocimientos con fuente y contacto por correo. El sitio funciona sin JavaScript.
+- La demo de Pokémon ML contiene las imágenes fijas de la serie y una nube de datos
+  en tres dimensiones. Three.js se carga al abrir la demo. Solo el usuario gira la vista.
+- CSS desde `src/styles/global.css` y un único script de entrada externo.
+  Revisar ambos idiomas y temas, anclas, teclado y la alternativa sin JS a 320,
+  390, 820 y 1280 px como mínimo. Mostrar el resultado antes del commit.
+
+## Archivo de la referencia mínima de octubre de 2026
+
+Las medidas y restricciones que siguen documentan la versión anterior.
 
 Referencia literal de medidas, estructura y tono: pepsipu.com, medido el 2026-10-28.
 Se conserva el contenido propio de Nicolas; no se copia el texto de la referencia.
 La primera reescritura fue rechazada y estas medidas sustituyen las aproximaciones anteriores.
 
-## Carácter y alcance
+### Carácter y alcance
 Una columna de texto. Nada compite con las palabras: sin fondos decorativos, tarjetas,
 sombras ni animaciones de entrada. Solo la fila-enlace de valoox lleva un icono ↗.
 Parece una página escrita, no diseñada.
 Solo la landing; el blog y la mascota siguen pendientes en `docs/DECISIONS.md`.
 Sin imagen ni mascota hasta una decisión explícita del usuario.
 
-## Estructura de la landing
+### Estructura de la landing
 1. Cabecera: nombre a la izquierda, enlace a `/`; navegación a la derecha: `work` y
    `contact`, anclas de esta página, en minúsculas.
 2. Tagline pegada al nombre: 3–6 palabras en minúsculas, un `&`, sin punto final.
@@ -34,7 +58,7 @@ No añadir una frase sobre escribir en el blog mientras no exista.
 No usar adjetivos de marketing ni jerga de currículum. Bio con frases declarativas;
 tagline, navegación y descripciones en minúsculas. No inventar hechos ni enlaces.
 
-## Tokens de color
+### Tokens de color
 Solo en `:root` de `src/styles/global.css`; el modo oscuro redefine esos tokens
 mediante `prefers-color-scheme: dark`, sin selector manual ni JS.
 
@@ -53,7 +77,7 @@ texto principal y secundario. El gris claro literal de la tagline no alcanza AA:
 2,52:1 en claro y 3,72:1 en oscuro; ajustar ese color requiere resolver la
 incompatibilidad entre fidelidad literal y AA, sin dar por aprobada una excepción.
 
-## Tipografía y medidas
+### Tipografía y medidas
 - Fuente: `ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",`
   `"Segoe UI Symbol", "Noto Color Emoji"`. Sin fuentes descargadas.
 - `html`: scroll suave; `auto` con `prefers-reduced-motion: reduce`.
@@ -90,7 +114,7 @@ incompatibilidad entre fidelidad literal y AA, sin dar por aprobada una excepci�
   El `<hr>` tiene `flex: 1`, borde cero salvo superior punteado de 1 px en `--line`
   y margen superior .125rem.
 
-## Reglas técnicas y verificación
+### Reglas técnicas y verificación
 - Sin JS en cliente, estilos inline ni scripts inline. CSS externo en
   `src/styles/global.css`; conservar `inlineStylesheets: 'never'` y la CSP existente.
 - Tokens solo en `:root`; nunca valores de estilo sueltos en el componente.
@@ -101,7 +125,7 @@ incompatibilidad entre fidelidad literal y AA, sin dar por aprobada una excepci�
 - `npm.cmd run check` debe pasar sin errores ni avisos nuevos.
 - Mostrar el cambio visual mediante captura o preview y esperar «aprobado».
 
-## Blog (cuando se active)
+### Blog (cuando se active)
 Misma cabecera y anchura. `/blog/` será una lista con fecha en `--secondary` a la
 izquierda y título enlazado a la derecha. Cada entrada tendrá título, fecha y prosa
 con `line-height: 1.6`; código en `pre` con fondo `--hover-bg` y fuente `ui-monospace`.

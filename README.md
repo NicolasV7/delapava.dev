@@ -2,7 +2,20 @@
 
 Sitio personal de Nicolas De La Pava, investigador de seguridad en Cali.
 Está construido con Astro y genera archivos estáticos para Cloudflare Workers.
-El objetivo actual es una landing mínima; el blog de ciberseguridad está en espera.
+La portada bilingüe reúne sus proyectos, su trayectoria y sus redes. El blog sigue en espera.
+
+## Qué se puede explorar
+
+- En `/es/` y `/en/`, la portada, los proyectos y el contacto funcionan con JavaScript desactivado.
+  El Worker elige el idioma de `/` a partir de `Accept-Language`.
+- La portada se adapta al tema claro u oscuro del sistema. El retrato, las imágenes de los
+  ejemplos y los recursos de la demo se sirven desde el propio dominio.
+- En **Pokémon ML**, elige un ejemplo y ajusta las seis estadísticas para probar el modelo
+  K-means. La predicción se calcula en el navegador. El botón para restablecer recupera
+  los valores del ejemplo seleccionado y la vista inicial.
+- La gráfica de ataque, defensa y velocidad se gira con el puntero o las flechas de la demo.
+  Three.js se descarga al abrirla. Sin JavaScript se ofrece una gráfica estática por idioma.
+- Los [datos y referencias](docs/SOURCES.md) y el [origen de los recursos visuales](docs/ART.md) están documentados.
 
 ## Desarrollo y verificación
 

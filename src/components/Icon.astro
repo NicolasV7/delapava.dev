@@ -1,0 +1,17 @@
+---
+const icons = {
+  arrow: 'M4 12h16m-7-7 7 7-7 7',
+  external: 'M5 19 19 5M5 5h14v14',
+  up: 'M12 20V4m-7 7 7-7 7 7',
+  copy: 'M8 8h12v13H8zM4 16V3h12',
+  check: 'M3 12l6 6L21 6',
+  close: 'M5 5l14 14M19 5 5 19',
+  rotate: 'M19 8V3m0 5h-5m5 0a8 8 0 1 0 1 6',
+};
+interface Props { name: keyof typeof icons }
+const { name } = Astro.props;
+---
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+  <path d={icons[name]} />
+</svg>
