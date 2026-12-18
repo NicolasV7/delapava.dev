@@ -35,14 +35,25 @@ Requiere Node.js ≥ 22.12 y npm.
 
 En PowerShell, usa `npm.cmd` si la política de ejecución bloquea `npm`.
 
-## Despliegue manual
+## Despliegue en delapava.dev
 
-El despliegue se realiza solo por petición explícita del usuario, tras pasar
-`npm run check`. Autentícate con `npx wrangler login` si hace falta y ejecuta
-`npx wrangler deploy` para publicar la compilación verificada de `dist/`.
-`wrangler.jsonc` configura los assets y el dominio `delapava.dev`.
+Cada push a `main` activa [GitHub Actions](.github/workflows/deploy.yml).
+El flujo instala las versiones del archivo de bloqueo, ejecuta `npm run check` y
+publica `dist/` con Wrangler si el commit sigue siendo el último de `main`.
+Después compara las páginas publicadas en ambos idiomas con la compilación.
+Las otras ramas y los pull requests quedan fuera del despliegue.
+
+En **Settings → Secrets and variables → Actions** del repositorio, guarda dos secretos.
+
+- `CLOUDFLARE_API_TOKEN` con permiso de edición sobre el Worker `delapava-dev`.
+- `CLOUDFLARE_ACCOUNT_ID` con el identificador de la cuenta que aloja el Worker.
+
+Los secretos se usan únicamente en el paso de publicación. El dominio ya está
+conectado y el flujo conserva las rutas y los registros DNS existentes.
+
+Para repetir el despliegue, abre **Actions → Deploy delapava.dev → Run workflow**
+y selecciona `main`. El dominio y los recursos están en `wrangler.jsonc`.
 Las cabeceras de seguridad se mantienen en `public/_headers`.
-No hay CI: un push no despliega.
 
 ## Trabajo con agentes
 
