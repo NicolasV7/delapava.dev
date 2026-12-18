@@ -1,0 +1,46 @@
+---
+import { links, texts, type Language } from '../content/landing';
+import { projects } from '../content/projects';
+import Site from '../layouts/Site.astro';
+import Classifier from './Classifier.astro';
+import Icon from './Icon.astro';
+import '../styles/portfolio.css';
+import '../styles/classifier.css';
+
+interface Props { language: Language }
+const { language } = Astro.props;
+const t = texts[language];
+---
+<Site {language} page="work" title={t.work} description={t.workIntro}>
+  <section id="work" aria-labelledby="work-heading">
+    <header class="section-heading">
+      <h1 id="work-heading">{t.work}</h1>
+      <a href={`${links.github}?tab=repositories`}>{t.more}<Icon name="external" /></a>
+    </header>
+    {projects.map((project) => (
+      <article class="project row" id={project.slug}>
+        <h2>{project.name}</h2>
+        <div>
+          <p>{project[language]}</p>
+          <p class="stack">{project.stack}</p>
+        </div>
+        <div class="links">
+          {project.slug === 'valoox' && <a href={links.valoox}>{t.openApp}<Icon name="external" /></a>}
+          {project.slug === 'pokemon-ml' && (
+            <>
+              <a data-static href={`/${language}/pokemon-ml.svg`}>{t.chart}<Icon name="external" /></a>
+              <button type="button" class="demo-link" data-demo aria-haspopup="dialog" aria-controls="classifier" hidden>
+                {t.demo}<Icon name="arrow" />
+              </button>
+            </>
+          )}
+          <a href={`${links.github}/${project.slug}`} aria-label={`${t.code} · ${project.name}`}>{t.code}<Icon name="external" /></a>
+        </div>
+      </article>
+    ))}
+  </section>
+  <Classifier slot="extras" {language} />
+  <script>
+    import '../scripts/demo';
+  </script>
+</Site>

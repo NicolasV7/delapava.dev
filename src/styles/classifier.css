@@ -1,0 +1,134 @@
+html:has(dialog[open]) { overflow: hidden; }
+dialog {
+  margin: auto;
+  border: 1px solid var(--line);
+  padding: 0 var(--inset);
+  width: min(53.5rem, 95vw);
+  max-width: none;
+  max-height: 94vh;
+  max-height: 94dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--text);
+  background: var(--paper);
+  font-size: 1rem;
+  scroll-padding-top: 5rem;
+}
+dialog::backdrop { background: var(--shade); }
+.lab-header, .lab-footer, .specimen, .plot-controls, .prediction p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.lab-header {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  padding-block: 1.15rem .8rem;
+  z-index: 1;
+}
+.lab-header h2 { font-size: 2rem; }
+.lab-header button { margin-right: -.58rem; }
+.lab-intro { max-width: 43rem; text-wrap: pretty; }
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, .93fr) minmax(0, 1fr);
+  gap: var(--inset);
+  align-items: center;
+  margin-block: 1rem 1.65rem;
+}
+.species { display: grid; grid-template-columns: repeat(8, 1fr); gap: .22rem; }
+.species label { position: relative; display: grid; place-items: center; }
+.species input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.species img {
+  pointer-events: none;
+  width: 100%;
+  height: auto;
+  padding-block: .3rem;
+  border-bottom: 2px solid transparent;
+  filter: grayscale(1);
+}
+.species input:checked + img { filter: none; border-color: var(--ink); }
+.species input:focus-visible + img { outline: 2px solid var(--ink); }
+.species label:hover img { filter: none; background: var(--hover); }
+.specimen { margin-block: .4rem .1rem; }
+.specimen strong { color: var(--ink); font-size: 1.125rem; }
+.reset { min-height: 2.5rem; font-size: .875rem; color: var(--text); }
+.reset .icon { margin-right: .4rem; }
+.feature {
+  display: grid;
+  grid-template-columns: 6rem 1fr 2rem;
+  align-items: center;
+  gap: .7rem;
+  min-height: 2.45rem;
+  font-size: .9375rem;
+}
+.feature input {
+  width: 100%;
+  height: 1.9rem;
+  accent-color: var(--ink);
+  cursor: pointer;
+  margin: 0;
+}
+.feature span { text-align: right; font: .9rem var(--mono); color: var(--ink); }
+.prediction {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  margin-top: 1.1rem;
+  min-height: 6.7rem;
+  font-size: .9375rem;
+}
+.prediction p { margin-bottom: .35rem; font-size: .875rem; color: var(--secondary); }
+.prediction strong { color: var(--cluster); font-size: 1rem; }
+.chart { margin: 0; }
+.static-plot, .plot { display: block; width: 100%; height: auto; }
+.plot { touch-action: pan-y pinch-zoom; user-select: none; cursor: grab; }
+.plot:active { cursor: grabbing; }
+.plot path { fill: none; stroke-linecap: round; }
+.plot .grid { stroke: var(--line); }
+.plot .axes { stroke: var(--secondary); }
+.plot .others { stroke: var(--dots); stroke-width: 4; }
+.plot .cluster { stroke: var(--cluster); stroke-width: 5; }
+.plot .marker { stroke: var(--ink); stroke-width: 3; fill: var(--paper); }
+.plot text { fill: var(--text); stroke: var(--paper); stroke-width: 4; paint-order: stroke; font: 15px var(--sans); }
+.plot-controls { justify-content: center; gap: .9rem; font-size: .9rem; }
+.plot-controls button:first-of-type .icon { transform: rotate(180deg); }
+.chart figcaption {
+  font-size: .9rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+  color: var(--secondary);
+  margin-top: .75rem;
+}
+.chart:has(.static-plot:not([hidden])) figcaption { display: none; }
+.lab-footer { font-size: .875rem; border-top: 1px solid var(--line); padding-block: 1.1rem; }
+.lab-footer a { color: var(--text); }
+@media (max-width: 740px) {
+  dialog { width: min(30rem, 96vw); }
+  .lab-header { padding-block: .6rem; }
+  .lab-header h2 { font-size: 1.7rem; }
+  .lab-intro { font-size: .95rem; }
+  .lab { display: block; margin-top: .7rem; }
+  .analysis { border-bottom: 1px solid var(--line); padding-bottom: 1.1rem; }
+  .prediction { min-height: 5.5rem; }
+  .chart { margin-top: 1rem; }
+  .lab-footer { flex-wrap: wrap; }
+}
+@media (max-width: 440px) {
+  dialog { width: 100%; max-height: 100vh; max-height: 100dvh; border: 0; }
+}
+@media (forced-colors: active) {
+  .plot .cluster { stroke: Highlight; }
+  .plot .others, .plot .axes, .plot .marker { stroke: CanvasText; }
+  .plot .marker { fill: Canvas; }
+  .plot text { fill: CanvasText; }
+}
