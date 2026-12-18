@@ -55,6 +55,18 @@ Para repetir el despliegue, abre **Actions → Deploy delapava.dev → Run workf
 y selecciona `main`. El dominio y los recursos están en `wrangler.jsonc`.
 Las cabeceras de seguridad se mantienen en `public/_headers`.
 
+## Dominio y métricas
+
+El Worker recibe todas las solicitudes para redirigir el subdominio
+`delapava-dev.xz5zcpvkdr.workers.dev` a `https://delapava.dev` con un 308.
+Se conservan la ruta y los parámetros. Cada solicitud cuenta como una invocación.
+
+En **Workers & Pages → delapava-dev → Metrics** se consultan solicitudes, errores
+y tiempos de ejecución. El conjunto `delapava_page_views` de Analytics Engine
+registra en `blob1` solo la ruta de las respuestas HTML correctas a navegaciones
+del navegador. No incluye parámetros, cookies ni identificadores de visitantes.
+Las visitas repetidas cuentan por separado.
+
 ## Trabajo con agentes
 
 Consulta [AGENTS.md](AGENTS.md) para las reglas y [CLAUDE.md](CLAUDE.md)

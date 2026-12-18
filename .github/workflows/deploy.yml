@@ -32,6 +32,7 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
       - run: npm run check
+      - run: node scripts/check-worker.mjs
 
       - name: Check that the commit is still on top of main
         run: |
