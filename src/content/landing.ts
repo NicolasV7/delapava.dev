@@ -8,6 +8,11 @@ export const links = {
   pokedex: 'https://www.pokemon.com/pokedex/',
 };
 
+export const routes = {
+  es: { home: '/es/', work: '/es/proyectos/', blog: '/es/blog/', history: '/es/experiencia/' },
+  en: { home: '/en/', work: '/en/projects/', blog: '/blog/', history: '/en/experience/' },
+};
+
 export const texts = {
   es: {
     title: 'Nicolas De La Pava — Ingeniería de software y seguridad',
@@ -20,8 +25,8 @@ export const texts = {
     menu: 'Secciones',
     language: 'Español',
     role: 'Ingeniero de software e investigador de seguridad',
-    bio: 'Desde 2022 desarrollo y mantengo aplicaciones web. También audito APIs. Para',
-    bioEnd: 'elegí el inicio de sesión por QR de Riot. Así la app nunca recibe tu contraseña.',
+    workIntro: 'Un visor para la tienda de VALORANT, predicción de consumo de energía y una demo de Pokémon ML.',
+    historyIntro: 'Mi trabajo en Visbl y ÁREA 4 Market, publicaciones y reconocimientos.',
     skip: 'Saltar al contenido',
     time: 'Hora en Cali',
     more: 'Más en GitHub',
@@ -49,7 +54,7 @@ export const texts = {
       { year: '2025', name: 'Ética e IA, el dilema de las decisiones automatizadas', description: 'Artículo que escribí con el semillero PADIA de la Universidad de San Buenaventura Cali.', url: links.ethics },
       { year: '2024', name: 'FlowSense en Datos a la U', description: 'Nuestro proyecto de seguridad vial quedó entre los 16 finalistas de 283 equipos en Colombia.', url: links.flowSense },
     ],
-    contactCopy: 'Me interesa trabajar de forma remota en seguridad de aplicaciones.',
+    contactCopy: 'Busco un rol remoto en seguridad de aplicaciones.',
     copy: 'Copiar correo',
     copied: 'Correo copiado',
     copyError: 'Correo seleccionado. Usa la opción de copiar.',
@@ -67,8 +72,8 @@ export const texts = {
     menu: 'Sections',
     language: 'English',
     role: 'Software engineer and security researcher',
-    bio: 'I’ve been building and maintaining web apps since 2022. I also audit APIs. For',
-    bioEnd: 'I chose Riot’s QR sign-in. That way, the app never sees your password.',
+    workIntro: 'A VALORANT store viewer, energy forecasting and an interactive Pokémon ML demo.',
+    historyIntro: 'My work at Visbl and ÁREA 4 Market, publications and awards.',
     skip: 'Skip to content',
     time: 'Time in Cali',
     more: 'More on GitHub',
@@ -105,3 +110,4 @@ export const texts = {
   },
 };
 export type Language = keyof typeof texts;
+export type Page = keyof typeof routes.en;

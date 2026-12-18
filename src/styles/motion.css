@@ -1,0 +1,49 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  html { scroll-behavior: smooth; }
+  .site-header { view-transition-name: masthead; }
+  ::view-transition-group(masthead), ::view-transition-new(masthead) { animation: none; }
+  ::view-transition-old(masthead) { display: none; }
+  ::view-transition-old(root) { animation: leave .35s ease both; }
+  ::view-transition-new(root) { animation: enter .35s var(--ease) both; }
+  @keyframes leave {
+    to { opacity: 0; transform: translateY(5px); }
+  }
+  @keyframes enter {
+    from { opacity: 0; transform: translateX(-10px); }
+  }
+
+  a, button { transition: color .18s ease, text-decoration-color .18s ease, background-color .18s ease; }
+  .site-header nav a::after, .posts .icon, .all-posts .icon, .demo-link .icon {
+    transition: transform .24s var(--ease), color .2s ease;
+  }
+  :is(.posts a, .all-posts, .demo-link):is(:hover, :focus-visible) .icon { transform: translateX(3px); }
+  dialog[open] { animation: open-panel .22s var(--ease); }
+  dialog[open]::backdrop { animation: fade .2s ease-out; }
+
+  @keyframes open-panel {
+    from { opacity: 0; transform: translateY(6px); }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .article::before {
+      content: '';
+      position: fixed;
+      inset: 0 0 auto;
+      height: 2px;
+      background: var(--secondary);
+      transform-origin: left;
+      animation-name: reading;
+      animation-timing-function: linear;
+      animation-timeline: scroll(root);
+    }
+    @keyframes reading {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  }
+}

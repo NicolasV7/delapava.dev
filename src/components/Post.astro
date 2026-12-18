@@ -1,0 +1,29 @@
+---
+import { render } from 'astro:content';
+import { routes, type Language } from '../content/landing';
+import type { Post } from '../lib/blog';
+import Site from '../layouts/Site.astro';
+import Icon from './Icon.astro';
+
+interface Props { language: Language; post: Post }
+const { language, post } = Astro.props;
+const { title, date, description, tags } = post.entry.data;
+const { Content } = await render(post.entry);
+---
+<Site {language} page="blog" {post} {title} {description}>
+  <article class="article">
+    <header>
+      <div class="byline">
+        <a href={routes[language].blog}><Icon name="arrow" />Blog</a>
+        <time datetime={date}>{post.dateLabel}</time>
+        <span>{tags.join(' · ')}</span>
+      </div>
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </header>
+    <div class="prose"><Content /></div>
+    <a class="all-posts" href={routes[language].blog}>
+      {language === 'es' ? 'Todos los artículos' : 'All posts'}<Icon name="arrow" />
+    </a>
+  </article>
+</Site>

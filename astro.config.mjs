@@ -9,6 +9,8 @@ export default defineConfig({
     routing: { prefixDefaultLocale: true },
   },
   redirects: { '/': '/en/' },
+  // Keep the code samples compatible with the site's style-src policy.
+  markdown: { syntaxHighlight: false },
   compressHTML: true,
   build: {
     // Everything external so the CSP can stay 'self' with no inline allowances.

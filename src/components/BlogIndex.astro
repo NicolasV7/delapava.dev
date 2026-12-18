@@ -1,0 +1,18 @@
+---
+import type { Language } from '../content/landing';
+import Site from '../layouts/Site.astro';
+import PostList from './PostList.astro';
+
+interface Props { language: Language }
+const { language } = Astro.props;
+const intro = language === 'es'
+  ? 'Notas sobre seguridad web y programación, con ejemplos que puedes probar en este sitio.'
+  : 'Notes on web security and programming, with examples you can try on this site.';
+---
+<Site {language} page="blog" title="Blog" description={intro}>
+  <header class="blog-heading">
+    <h1>Blog</h1>
+    <p>{intro}</p>
+  </header>
+  <PostList {language} />
+</Site>

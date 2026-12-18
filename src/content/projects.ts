@@ -3,8 +3,8 @@ export const projects = [
     name: 'valoox',
     slug: 'valoox',
     stack: 'TypeScript · Preact · Cloudflare Workers',
-    es: 'Consulta tu tienda de VALORANT desde el celular. La sesión queda cifrada y el acceso es de solo lectura.',
-    en: 'Check your VALORANT store from your phone. The session is encrypted and access is read-only.',
+    es: 'Consulta tu tienda de VALORANT desde el celular. El inicio de sesión por QR de Riot evita que valoox reciba tu contraseña. El acceso es de solo lectura.',
+    en: 'Check your VALORANT store from your phone. Riot’s QR sign-in keeps your password out of valoox. Access is read-only.',
   },
   {
     name: 'UPTC EcoEnergy',

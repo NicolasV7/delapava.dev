@@ -1,6 +1,3 @@
-import './demo';
-
-const language = document.querySelector<HTMLAnchorElement>('.language')!;
 const clock = document.querySelector<HTMLTimeElement>('.location time')!;
 const time = new Intl.DateTimeFormat('es-CO', {
   timeZone: 'America/Bogota', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
@@ -12,12 +9,6 @@ function tick() {
   window.setTimeout(tick, 60_000 - (Date.now() % 60_000));
 }
 tick();
-
-function preserveSection() {
-  language.hash = location.hash;
-}
-preserveSection();
-window.addEventListener('hashchange', preserveSection);
 
 const copy = document.querySelector<HTMLButtonElement>('.copy')!;
 const note = document.querySelector<HTMLElement>('.copy-feedback')!;

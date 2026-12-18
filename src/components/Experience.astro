@@ -1,0 +1,37 @@
+---
+import { texts, type Language } from '../content/landing';
+import Site from '../layouts/Site.astro';
+import Icon from './Icon.astro';
+import '../styles/portfolio.css';
+
+interface Props { language: Language }
+const { language } = Astro.props;
+const t = texts[language];
+---
+<Site {language} page="history" title={t.history} description={t.historyIntro}>
+  <section id="history" aria-labelledby="history-heading">
+    <h1 id="history-heading" class="section-heading">{t.history}</h1>
+    {t.roles.map((job) => (
+      <article class="position row">
+        <h2>{job.name}</h2>
+        <div>
+          <p class="job">{job.job}</p>
+          <p>{job.description}</p>
+        </div>
+        <span class="period">{job.period}</span>
+      </article>
+    ))}
+  </section>
+  <section class="writing" aria-labelledby="writing-heading">
+    <h2 id="writing-heading" class="section-heading">{t.milestones}</h2>
+    {t.awards.map((award) => (
+      <article class="publication row">
+        <span class="period">{award.year}</span>
+        <div>
+          <h3><a href={award.url}>{award.name}<Icon name="external" /></a></h3>
+          <p>{award.description}</p>
+        </div>
+      </article>
+    ))}
+  </section>
+</Site>

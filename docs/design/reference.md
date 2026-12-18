@@ -1,5 +1,19 @@
 # Referencia visual de delapava.dev
 
+## Inicio y blog del 18 de diciembre de 2026
+
+La presentación, dos artículos recientes y el contacto forman el inicio. La navegación
+lleva a proyectos, blog y experiencia en páginas propias. El idioma cambia la página
+actual sin conservar fragmentos. En celular, los cuatro enlaces ocupan una segunda fila.
+
+El blog comparte cabecera, tipografías y ancho con el resto del sitio. El índice muestra
+fecha, título y resumen. Cada artículo tiene una columna de lectura de hasta 42 rem.
+La línea de avance sigue el desplazamiento solo en navegadores compatibles.
+
+En las navegaciones entre documentos la cabecera queda estable y el contenido se
+desvanece en 350 ms. La primera visita no anima la entrada. Con movimiento reducido
+se desactivan la transición, el desplazamiento suave y el indicador de avance.
+
 ## Diseño aprobado el 15 de diciembre de 2026
 
 Nicolas aprobó una portada más profesional, plana y tranquila. Se conservan el español

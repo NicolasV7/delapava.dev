@@ -1,0 +1,24 @@
+---
+import { routes, type Language } from '../content/landing';
+import { publishedPosts } from '../lib/blog';
+import Icon from './Icon.astro';
+
+interface Props { language: Language; compact?: boolean }
+const { language, compact } = Astro.props;
+const posts = await publishedPosts(language);
+const Heading = compact ? 'h3' : 'h2';
+---
+<ul class:list={['posts', { compact }]}>
+  {posts.slice(0, compact ? 2 : undefined).map(({ entry, slug, dateLabel }) => (
+    <li>
+      <a href={`${routes[language].blog}${slug}/`}>
+        <time datetime={entry.data.date}>{dateLabel}</time>
+        <div>
+          <Heading>{entry.data.title}</Heading>
+          {!compact && <p>{entry.data.description}</p>}
+        </div>
+        <Icon name="arrow" />
+      </a>
+    </li>
+  ))}
+</ul>
