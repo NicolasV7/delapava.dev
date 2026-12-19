@@ -2,7 +2,7 @@
 
 ## Inicio y blog del 18 de diciembre de 2026
 
-La presentación, dos artículos recientes y el contacto forman el inicio. La navegación
+La presentación, los artículos publicados y el contacto forman el inicio. La navegación
 lleva a proyectos, blog y experiencia en páginas propias. El idioma cambia la página
 actual sin conservar fragmentos. En celular, los cuatro enlaces ocupan una segunda fila.
 

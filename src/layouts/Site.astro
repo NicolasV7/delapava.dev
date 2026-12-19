@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import { routes, texts, type Language, type Page } from '../content/landing';
-import { cardKey, type Post } from '../lib/blog';
+import { cardKey, publishedPosts, type Post } from '../lib/blog';
 import englishCard from '../assets/social-en.png';
 import spanishCard from '../assets/social-es.png';
 import Icon from '../components/Icon.astro';
@@ -31,9 +31,10 @@ const imagePath = page === 'blog'
   : (await getImage({ src: card, format: 'jpeg', quality: 92 })).src;
 const socialImage = new URL(imagePath, Astro.site);
 const cardDescription = page === 'blog' ? pageTitle : `${t.title} · Cali, Colombia`;
-const navigation = [
-  ['work', t.work], ['blog', 'Blog'], ['history', t.history],
-] as const;
+const hasPosts = post !== undefined || (await publishedPosts(language)).length > 0;
+const navigation = hasPosts
+  ? ([['work', t.work], ['blog', 'Blog'], ['history', t.history]] as const)
+  : ([['work', t.work], ['history', t.history]] as const);
 ---
 <!doctype html>
 <html lang={language}>

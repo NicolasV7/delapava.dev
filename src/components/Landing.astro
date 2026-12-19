@@ -5,11 +5,13 @@ import portrait from '../assets/nicolas.jpg';
 import Site from '../layouts/Site.astro';
 import Icon from './Icon.astro';
 import PostList from './PostList.astro';
+import { publishedPosts } from '../lib/blog';
 import '../styles/hero.css';
 
 interface Props { language: Language }
 const { language } = Astro.props;
 const t = texts[language];
+const hasPosts = (await publishedPosts(language)).length > 0;
 ---
 <Site {language} page="home">
   <section class="hero" aria-labelledby="name">
@@ -30,13 +32,15 @@ const t = texts[language];
       </figcaption>
     </figure>
   </section>
-  <section id="blog" aria-labelledby="blog-heading">
-    <header class="section-heading">
-      <h2 id="blog-heading">Blog</h2>
-      <a href={routes[language].blog}>{language === 'es' ? 'Todos los artículos' : 'All posts'}<Icon name="arrow" /></a>
-    </header>
-    <PostList {language} compact />
-  </section>
+  {hasPosts && (
+    <section id="blog" aria-labelledby="blog-heading">
+      <header class="section-heading">
+        <h2 id="blog-heading">Blog</h2>
+        <a href={routes[language].blog}>{language === 'es' ? 'Todos los artículos' : 'All posts'}<Icon name="arrow" /></a>
+      </header>
+      <PostList {language} compact />
+    </section>
+  )}
   <section id="contact" aria-labelledby="contact-heading">
     <h2 id="contact-heading" class="section-heading">{t.contact}</h2>
     <div class="contact-content">
