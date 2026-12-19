@@ -1,5 +1,16 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import worker from '../worker/index.js';
+import { securityHeaders } from '../worker/security-headers.js';
+
+const rules = await readFile(new URL('../public/_headers', import.meta.url), 'utf8');
+const [pattern, ...lines] = rules.split(/\r?\n\r?\n/)[0].split(/\r?\n/);
+assert.equal(pattern, '/*');
+const assetHeaders = Object.fromEntries(lines.map((line) => {
+  const colon = line.indexOf(':');
+  return [line.slice(0, colon).trim(), line.slice(colon + 1).trim()];
+}));
+assert.deepEqual(securityHeaders, assetHeaders, 'Worker and static security headers must match');
 
 const origin = 'https://delapava.dev';
 const alias = 'https://delapava-dev.xz5zcpvkdr.workers.dev';
@@ -18,24 +29,36 @@ const env = {
   },
 };
 
-function visit(url, method = 'GET', destination = 'document') {
-  const headers = { 'Accept-Language': 'es-CO', 'Sec-Fetch-Dest': destination };
+function visit(url, { method = 'GET', destination = 'document', language = 'es-CO' } = {}) {
+  const headers = { 'Accept-Language': language, 'Sec-Fetch-Dest': destination };
   return worker.fetch(new Request(url, { method, headers }), env);
 }
 
-for (const path of ['/', '/en/projects/?ref=share', '/favicon-32x32.png']) {
-  const redirect = await visit(alias + path);
-  assert.equal(redirect.status, 308);
-  assert.equal(redirect.headers.get('Location'), origin + path);
+function checkRedirect(response, status, location) {
+  assert.equal(response.status, status);
+  assert.equal(response.headers.get('Location'), location);
+  for (const [name, value] of Object.entries(assetHeaders)) {
+    assert.equal(response.headers.get(name), value, `HTTP ${status} must include ${name}`);
+  }
 }
 
-const home = await visit(origin + '/?ref=share');
-assert.equal(home.status, 302);
-assert.equal(home.headers.get('Location'), '/es/?ref=share');
-assert.equal(home.headers.get('Vary'), 'Accept-Language');
+for (const method of ['GET', 'HEAD']) {
+  for (const path of ['/', '/en/projects/?ref=share', '/favicon-32x32.png']) {
+    checkRedirect(await visit(alias + path, { method }), 308, origin + path);
+  }
+  for (const [language, locale] of [['es-CO', 'es'], ['en-US', 'en']]) {
+    const home = await visit(origin + '/?ref=share', { method, language });
+    checkRedirect(home, 302, `/${locale}/?ref=share`);
+    assert.equal(home.headers.get('Vary'), 'Accept-Language');
+    assert.equal(home.headers.get('Cache-Control'), 'no-store');
+  }
+}
 
-await visit(origin + '/es/', 'HEAD');
-await visit(origin + '/es/', 'GET', 'empty');
+const local = await visit('http://localhost/');
+assert.equal(local.headers.has('Strict-Transport-Security'), false);
+
+await visit(origin + '/es/', { method: 'HEAD' });
+await visit(origin + '/es/', { destination: 'empty' });
 await visit(origin + '/missing/');
 await visit(origin + '/favicon-32x32.png');
 await visit('https://localhost/es/');
@@ -44,4 +67,4 @@ assert.deepEqual(views, []);
 const page = await visit(origin + '/es/proyectos/?ref=share');
 assert.equal(page.status, 200);
 assert.deepEqual(views, [{ blobs: ['/es/proyectos/'] }]);
-console.log('Verified domain redirects, language selection and page view data.');
+console.log('Verified security headers, redirects, language selection and page view data.');

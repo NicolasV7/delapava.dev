@@ -1,8 +1,16 @@
+import { securityHeaders } from './security-headers.js';
+
+function redirect(url, status, location, extraHeaders = {}) {
+  const headers = { ...securityHeaders, ...extraHeaders, Location: location };
+  if (url.protocol !== 'https:') delete headers['Strict-Transport-Security'];
+  return new Response(null, { status, headers });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.hostname === 'delapava-dev.xz5zcpvkdr.workers.dev') {
-      return Response.redirect(`https://delapava.dev${url.pathname}${url.search}`, 308);
+      return redirect(url, 308, `https://delapava.dev${url.pathname}${url.search}`);
     }
 
     if ((request.method === 'GET' || request.method === 'HEAD') && url.pathname === '/') {
@@ -18,13 +26,9 @@ export default {
         .sort((left, right) => right.weight - left.weight);
       const preferred = languages.find(({ language }) => /^(es|en)(-|$)/.test(language));
       const language = preferred?.language.startsWith('es') ? 'es' : 'en';
-      return new Response(null, {
-        status: 302,
-        headers: {
-          Location: `/${language}/${url.search}`,
-          Vary: 'Accept-Language',
-          'Cache-Control': 'no-store',
-        },
+      return redirect(url, 302, `/${language}/${url.search}`, {
+        Vary: 'Accept-Language',
+        'Cache-Control': 'no-store',
       });
     }
     const response = await env.ASSETS.fetch(request);

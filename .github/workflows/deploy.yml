@@ -32,7 +32,10 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
       - run: npm run check
-      - run: node scripts/check-worker.mjs
+      - name: Check Worker redirects and security headers
+        run: |
+          cmp public/_headers dist/_headers
+          node scripts/check-worker.mjs
 
       - name: Check that the commit is still on top of main
         run: |
@@ -54,5 +57,5 @@ jobs:
           jq 'del(.routes, .route)' wrangler.jsonc > wrangler.ci.json
           ./node_modules/.bin/wrangler deploy --config wrangler.ci.json --keep-vars --message "main $GITHUB_SHA"
 
-      - name: Verify the published site
+      - name: Verify published pages, redirects and security headers
         run: node scripts/verify-deployment.mjs

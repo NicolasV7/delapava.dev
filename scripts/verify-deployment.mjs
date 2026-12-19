@@ -1,18 +1,22 @@
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import { setTimeout as wait } from 'node:timers/promises';
+import { securityHeaders } from '../worker/security-headers.js';
 
 const files = await readdir('dist', { recursive: true });
 const pages = files.filter((file) => file.endsWith('/index.html'));
 assert(pages.includes('es/index.html') && pages.includes('en/index.html'), 'Missing homepage');
 
-async function verify(url, check, method = 'GET') {
+async function verify(url, check, options = {}) {
   // Allow time for the new version to reach Cloudflare's edge.
   for (let attempt = 1; attempt <= 6; attempt++) {
     try {
-      const response = await fetch(url, { method, redirect: 'manual', signal: AbortSignal.timeout(8000) });
+      const response = await fetch(url, { ...options, redirect: 'manual', signal: AbortSignal.timeout(8000) });
       await check(response);
-      console.log(`Verified ${url.host}${url.pathname}`);
+      for (const [name, value] of Object.entries(securityHeaders)) {
+        assert.equal(response.headers.get(name), value, `${url.host}${url.pathname} has missing or incorrect ${name}`);
+      }
+      console.log(`Verified HTTP ${response.status} and security headers on ${url.host}${url.pathname}`);
       return;
     } catch (error) {
       if (attempt === 6) throw error;
@@ -32,11 +36,26 @@ async function verifyPage(file) {
   });
 }
 
-const alias = new URL('https://delapava-dev.xz5zcpvkdr.workers.dev/es/?ref=check');
+function verifyRedirect(address, status, target, language) {
+  const url = new URL(address);
+  const headers = language ? { 'Accept-Language': language } : {};
+  return verify(url, (response) => {
+    assert.equal(response.status, status, `Unexpected status for ${url}`);
+    const location = response.headers.get('Location');
+    assert(location, `Missing redirect target for ${url}`);
+    assert.equal(new URL(location, url).href, new URL(target, url).href);
+    if (language) {
+      const vary = response.headers.get('Vary')?.toLowerCase().split(/\s*,\s*/);
+      assert(vary?.includes('accept-language'), 'Language redirect must vary by Accept-Language');
+      assert.equal(response.headers.get('Cache-Control'), 'no-store', 'Language redirect must use no-store');
+    }
+  }, { method: 'HEAD', headers });
+}
+
 await Promise.all([
   ...pages.map(verifyPage),
-  verify(alias, (response) => {
-    assert.equal(response.status, 308);
-    assert.equal(response.headers.get('Location'), 'https://delapava.dev/es/?ref=check');
-  }, 'HEAD'),
+  verifyRedirect('https://delapava.dev/?ref=check', 302, '/es/?ref=check', 'es-CO'),
+  verifyRedirect('https://delapava.dev/?ref=check', 302, '/en/?ref=check', 'en-US'),
+  verifyRedirect('https://delapava-dev.xz5zcpvkdr.workers.dev/es/?ref=check', 308, 'https://delapava.dev/es/?ref=check'),
+  verifyRedirect('https://delapava.dev/favicon.svg', 301, '/favicon-32x32.png'),
 ]);

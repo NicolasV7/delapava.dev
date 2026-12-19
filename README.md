@@ -31,6 +31,7 @@ Requiere Node.js ≥ 22.12 y npm.
 | `npm ci` | Instala las dependencias del archivo de bloqueo. |
 | `npm run dev` | Inicia el servidor local en http://localhost:4321. |
 | `npm run check` | Verifica tipos con Astro y compila el sitio en `dist/`. |
+| `node scripts/check-worker.mjs` | Comprueba las redirecciones, las cabeceras y los datos de las visitas sin conectarse a producción. |
 | `npm run preview` | Sirve la compilación local para revisarla. |
 
 En PowerShell, usa `npm.cmd` si la política de ejecución bloquea `npm`.
@@ -39,8 +40,9 @@ En PowerShell, usa `npm.cmd` si la política de ejecución bloquea `npm`.
 
 Cada push a `main` activa [GitHub Actions](.github/workflows/deploy.yml).
 El flujo instala las versiones del archivo de bloqueo, ejecuta `npm run check` y
-publica `dist/` con Wrangler si el commit sigue siendo el último de `main`.
-Después compara las páginas publicadas en ambos idiomas con la compilación.
+prueba el Worker antes de publicar `dist/` con Wrangler. Solo publica el último commit de `main`.
+Después compara las páginas en ambos idiomas con la compilación y comprueba las
+cabeceras HTTPS de cada página y de las redirecciones de idioma, dominio e ícono.
 Las otras ramas y los pull requests quedan fuera del despliegue.
 
 En **Settings → Secrets and variables → Actions** del repositorio, guarda dos secretos.
@@ -48,12 +50,15 @@ En **Settings → Secrets and variables → Actions** del repositorio, guarda do
 - `CLOUDFLARE_API_TOKEN` con permiso de edición sobre el Worker `delapava-dev`.
 - `CLOUDFLARE_ACCOUNT_ID` con el identificador de la cuenta que aloja el Worker.
 
-Los secretos se usan únicamente en el paso de publicación. El dominio ya está
-conectado y el flujo conserva las rutas y los registros DNS existentes.
+Los secretos se usan únicamente en el paso de publicación. Git ignora los archivos
+locales `.env*` y `.dev.vars*`. El dominio ya está conectado y el flujo conserva las
+rutas y los registros DNS existentes.
 
 Para repetir el despliegue, abre **Actions → Deploy delapava.dev → Run workflow**
 y selecciona `main`. El dominio y los recursos están en `wrangler.jsonc`.
-Las cabeceras de seguridad se mantienen en `public/_headers`.
+Cloudflare aplica `public/_headers` a los archivos estáticos. Las respuestas del
+Worker usan `worker/security-headers.js`. Si las dos políticas difieren, las pruebas
+detienen el despliegue antes de publicar.
 
 ## Dominio y métricas
 
