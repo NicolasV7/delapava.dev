@@ -9,7 +9,7 @@ const env = {
   ASSETS: {
     fetch(request) {
       const { pathname } = new URL(request.url);
-      const type = pathname === '/favicon.svg' ? 'image/svg+xml' : 'text/html';
+      const type = pathname === '/favicon-32x32.png' ? 'image/png' : 'text/html';
       return new Response(null, {
         status: pathname === '/missing/' ? 404 : 200,
         headers: { 'Content-Type': type },
@@ -23,7 +23,7 @@ function visit(url, method = 'GET', destination = 'document') {
   return worker.fetch(new Request(url, { method, headers }), env);
 }
 
-for (const path of ['/', '/en/projects/?ref=share', '/favicon.svg']) {
+for (const path of ['/', '/en/projects/?ref=share', '/favicon-32x32.png']) {
   const redirect = await visit(alias + path);
   assert.equal(redirect.status, 308);
   assert.equal(redirect.headers.get('Location'), origin + path);
@@ -37,7 +37,7 @@ assert.equal(home.headers.get('Vary'), 'Accept-Language');
 await visit(origin + '/es/', 'HEAD');
 await visit(origin + '/es/', 'GET', 'empty');
 await visit(origin + '/missing/');
-await visit(origin + '/favicon.svg');
+await visit(origin + '/favicon-32x32.png');
 await visit('https://localhost/es/');
 assert.deepEqual(views, []);
 

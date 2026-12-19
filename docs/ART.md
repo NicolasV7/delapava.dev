@@ -1,5 +1,13 @@
 # Recursos visuales de delapava.dev
 
+## Ícono de pestaña
+
+La D lleva el símbolo de terminal en relieve sobre una base de grafito. El diseño
+parte de una silueta vectorial propia y un acabado metálico creado con ImageGen.
+Los PNG de 16 y 32 píxeles y el ICO de 16, 32 y 48 se sirven desde el propio dominio.
+El ícono para la pantalla de inicio mide 180 × 180 píxeles. La ruta anterior
+`/favicon.svg` redirige al PNG de 32 píxeles.
+
 ## Retrato y enlaces compartidos
 
 El [retrato](../src/assets/nicolas.jpg) es la [foto pública de GitHub de Nicolas](https://github.com/NicolasV7.png).
