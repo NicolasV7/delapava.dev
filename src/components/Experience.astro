@@ -13,7 +13,7 @@ const t = texts[language];
     <h1 id="history-heading" class="section-heading">{t.history}</h1>
     {t.roles.map((job) => (
       <article class="position row">
-        <h2>{job.name}</h2>
+        <h2><a href={job.url}>{job.name}<Icon name="external" /></a></h2>
         <div>
           <p class="job">{job.job}</p>
           <p>{job.description}</p>

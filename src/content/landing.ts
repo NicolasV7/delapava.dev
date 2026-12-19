@@ -2,6 +2,8 @@ export const links = {
   github: 'https://github.com/NicolasV7',
   linkedin: 'https://www.linkedin.com/in/nicolasdlp',
   email: 'nicolas@delapava.dev',
+  visbl: 'https://visbl.com/',
+  area4Market: 'https://area4market.com/',
   valoox: 'https://valoox.store',
   flowSense: 'https://usbcali.edu.co/flowsense-entre-los-mejores-16-finalistas-del-concurso-nacional-datos-a-la-u-2024/',
   ethics: 'https://usbcali.edu.co/etica-e-ia-el-dilema-de-las-decisiones-automatizadas/',
@@ -38,12 +40,14 @@ export const texts = {
     roles: [
       {
         name: 'Visbl',
+        url: links.visbl,
         job: 'Ingeniero de software · Remoto',
         period: '2025 — hoy',
         description: 'Desarrollo en PHP y Laravel una plataforma que conecta a compradores de vivienda con asesores de crédito hipotecario en Estados Unidos.',
       },
       {
         name: 'ÁREA 4 Market',
+        url: links.area4Market,
         job: 'Ingeniero de software · Práctica profesional',
         period: '2025 — 2026',
         description: 'Construí módulos para una red de logística en Latinoamérica con Next.js, Prisma y PostgreSQL.',
@@ -85,12 +89,14 @@ export const texts = {
     roles: [
       {
         name: 'Visbl',
+        url: links.visbl,
         job: 'Software engineer · Remote',
         period: '2025 — present',
         description: 'I use PHP and Laravel to build a marketplace that connects homebuyers in the US with licensed loan officers.',
       },
       {
         name: 'ÁREA 4 Market',
+        url: links.area4Market,
         job: 'Software engineer · Internship',
         period: '2025 — 2026',
         description: 'I built modules for a logistics network in Latin America using Next.js, Prisma and PostgreSQL.',

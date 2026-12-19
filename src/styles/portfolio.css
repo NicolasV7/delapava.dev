@@ -28,7 +28,7 @@
 .publication { grid-template-columns: 19% 1fr; }
 .publication .period { text-align: left; }
 .publication h3 { margin-bottom: .25rem; font-weight: 500; }
-.publication h3 .icon { width: .9em; }
+.position h2 .icon, .publication h3 .icon { width: .9em; }
 .publication p { font-size: 1rem; }
 @media (max-width: 1130px) {
   .links { flex-direction: column; align-items: flex-end; }
@@ -38,6 +38,9 @@
   .row { font-size: 1rem; }
   .row:not(.publication) { grid-template-columns: 23% minmax(0, 1fr) 18%; }
   .links, .period { font-size: .875rem; }
+}
+@media (min-width: 721px) and (max-width: 960px) {
+  .row.position { grid-template-columns: 10rem minmax(0, 1fr) 7.5rem; }
 }
 @media (max-width: 720px) {
   .row { padding-block: 1.25rem; }
