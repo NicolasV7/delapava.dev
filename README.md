@@ -25,16 +25,18 @@ La portada bilingüe reúne su presentación, los últimos artículos y el conta
 ## Escribir en el blog
 
 El índice en inglés está en `/blog/` y el de español en `/es/blog/`. Se leen sin JavaScript.
-La portada muestra los dos artículos más recientes de cada idioma.
+La portada muestra hasta dos artículos por idioma. El menú y la portada solo muestran
+el blog si hay al menos un artículo publicado en el idioma seleccionado.
 
 1. Crea un archivo Markdown en `src/content/blog/` con un nombre corto en inglés,
    en minúsculas y con guiones. El nombre se convierte en la ruta del artículo.
-2. Usa el [artículo sobre Astro](src/content/blog/astro-and-csp.md) como ejemplo.
+2. Usa el [artículo sobre Nequi](src/content/blog/nequi-before-sign-in.md) como ejemplo.
    El [esquema](src/content.config.ts) exige `title`, `description`, `date` entre comillas
    en formato `AAAA-MM-DD` y una lista de `tags`. Añade `draft: true` para excluirlo
    de la portada, el índice y las rutas generadas.
-3. Guarda la traducción en `src/content/blog/es/` con el mismo nombre.
-   Si falta la traducción, el selector lleva al índice del otro idioma.
+3. Guarda la versión en español en `src/content/blog/es/` con el mismo nombre que
+   la versión en inglés. Así el selector cambia el idioma del artículo. Si falta una
+   versión, el selector lleva al índice del otro idioma.
 4. Ejecuta `npm run check` y revisa ambas versiones con `npm run preview`.
 
 ## Desarrollo y verificación
