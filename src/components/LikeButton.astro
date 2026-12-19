@@ -1,0 +1,21 @@
+---
+import type { Language } from '../content/landing';
+import Icon from './Icon.astro';
+
+interface Props { language: Language; slug: string; compact?: boolean }
+const { language, slug, compact } = Astro.props;
+const label = language === 'es' ? 'Me gusta' : 'Like';
+const id = compact ? 'like-top' : 'like-bottom';
+---
+<div class="post-like" hidden>
+  <button type="button" class="like-button" data-like={slug} aria-label={label}
+    aria-describedby={id} aria-pressed="false" title={label}>
+    <Icon name="heart" />
+    {!compact && <span class="like-label">{label}</span>}
+    <span class="like-count"></span>
+  </button>
+  <span id={id} class="like-status"></span>
+</div>
+<script>
+  import '../scripts/likes';
+</script>

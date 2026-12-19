@@ -12,6 +12,12 @@
   },
   "routes": [{ "pattern": "delapava.dev", "custom_domain": true }],
   "workers_dev": true,
+  "durable_objects": {
+    "bindings": [{ "name": "POST_LIKES", "class_name": "PostLikes" }]
+  },
+  "exports": {
+    "PostLikes": { "type": "durable-object", "storage": "sqlite" }
+  },
   "analytics_engine_datasets": [
     { "binding": "PAGE_VIEWS", "dataset": "delapava_page_views" }
   ],

@@ -5,6 +5,7 @@ import { securityHeaders } from '../worker/security-headers.js';
 
 const files = await readdir('dist', { recursive: true });
 const pages = files.filter((file) => file.endsWith('/index.html'));
+const posts = new Set(pages.flatMap((page) => page.match(/^(?:es\/)?blog\/([^/]+)\/index\.html$/)?.slice(1) ?? []));
 assert(pages.includes('es/index.html') && pages.includes('en/index.html'), 'Missing homepage');
 
 async function verify(url, check, options = {}) {
@@ -54,6 +55,13 @@ function verifyRedirect(address, status, target, language) {
 
 await Promise.all([
   ...pages.map(verifyPage),
+  ...Array.from(posts, (slug) => verify(new URL(`https://delapava.dev/api/likes/${slug}`), async (response) => {
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('Cache-Control'), 'private, no-store');
+    const { count, liked } = await response.json();
+    assert(Number.isSafeInteger(count) && count >= 0);
+    assert.equal(liked, false);
+  })),
   verify(new URL('https://delapava.dev/video/nequi-poc.mp4'), (response) => {
     assert.equal(response.status, 206);
     assert.equal(response.headers.get('Content-Type'), 'video/mp4');

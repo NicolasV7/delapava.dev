@@ -32,6 +32,43 @@
 }
 .article h1 em { font: italic 1.15em/1 var(--book); letter-spacing: -.05em; }
 .post-date { display: block; color: var(--secondary); font: .875rem/1.5 var(--mono); }
+.post-meta, .post-footer, .like-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+}
+.post-meta, .post-footer { flex-wrap: wrap; }
+.post-meta { min-height: 2.75rem; margin-block: -.65rem; }
+.post-meta .post-like { margin-left: auto; text-align: right; }
+.post-like { max-width: 100%; }
+.like-button {
+  justify-content: flex-end;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  font-size: .96rem;
+  color: var(--secondary);
+}
+.post-meta .like-button { margin-left: auto; }
+.like-button .icon { height: 1.15rem; width: 1.15rem; }
+.like-count { font: .875rem/1 var(--mono); }
+.post-footer .like-count { border-left: 1px solid var(--underline); padding-left: .55rem; }
+@media (max-width: 369px) {
+  .post-footer .like-label { display: none; }
+  .post-footer .like-count { border: 0; padding: 0; }
+  .post-footer .like-button { justify-content: flex-start; }
+}
+.like-button:is(:hover, :focus-visible, [aria-pressed="true"]) { color: var(--ink); }
+.like-button[aria-pressed="true"] { cursor: default; }
+.like-button[aria-pressed="true"] .icon { fill: currentColor; }
+.like-button[aria-busy="true"] { cursor: progress; }
+.like-status { display: block; font-size: .875rem; color: var(--text); }
+.like-status:not(.error) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .like-button .icon { transition: transform .18s var(--ease); }
+  .like-button:not([aria-disabled="true"]):hover .icon { transform: scale(1.09); }
+  .like-button:not([aria-disabled="true"]):active .icon { transform: scale(.92); }
+}
 .prose {
   margin-block: 2rem;
   padding-block: 2rem;

@@ -32,10 +32,11 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
       - run: npm run check
-      - name: Check Worker redirects and security headers
+      - name: Check Worker redirects, security headers and article likes
         run: |
           cmp public/_headers dist/_headers
           node scripts/check-worker.mjs
+          node scripts/check-likes.mjs
 
       - name: Check that the commit is still on top of main
         run: |

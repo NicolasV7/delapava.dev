@@ -39,6 +39,19 @@ el blog si hay al menos un artículo publicado en el idioma seleccionado.
    versión, el selector lleva al índice del otro idioma.
 4. Ejecuta `npm run check` y revisa ambas versiones con `npm run preview`.
 
+### Me gusta
+
+Cada artículo publicado tiene un contador compartido entre idiomas. El corazón junto
+a la fecha y el botón al final registran el mismo voto. Al pulsar por primera vez, el
+navegador guarda un identificador aleatorio en `IndexedDB` para ese artículo.
+El Worker usa un Durable Object de Cloudflare por artículo y guarda el identificador
+y el total en una sola transacción. El contador no guarda direcciones IP ni huellas
+del dispositivo. Las lecturas anónimas no generan identificadores.
+
+El límite es un voto por perfil del navegador mientras se conserven los datos del
+sitio. Otro navegador, una nueva sesión privada o borrar esos datos permite votar
+de nuevo. Sin JavaScript se puede leer el artículo completo.
+
 ## Desarrollo y verificación
 
 Requiere Node.js ≥ 22.12 y npm.
@@ -49,7 +62,9 @@ Requiere Node.js ≥ 22.12 y npm.
 | `npm run dev` | Inicia el servidor local en http://localhost:4321. |
 | `npm run check` | Verifica tipos con Astro y compila el sitio en `dist/`. |
 | `node scripts/check-worker.mjs` | Comprueba las redirecciones, las cabeceras y los datos de las visitas sin conectarse a producción. |
-| `npm run preview` | Sirve la compilación local para revisarla. |
+| `node scripts/check-likes.mjs` | Tras compilar, comprueba los votos concurrentes y repetidos con almacenamiento local desechable. |
+| `npm run preview` | Sirve la compilación estática sin el contador del Worker. |
+| `npx wrangler dev --local` | Tras compilar, permite probar los botones y el contador en local. |
 
 En PowerShell, usa `npm.cmd` si la política de ejecución bloquea `npm`.
 

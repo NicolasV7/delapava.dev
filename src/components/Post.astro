@@ -4,6 +4,7 @@ import { routes, type Language } from '../content/landing';
 import type { Post } from '../lib/blog';
 import Site from '../layouts/Site.astro';
 import Icon from './Icon.astro';
+import LikeButton from './LikeButton.astro';
 
 interface Props { language: Language; post: Post }
 const { language, post } = Astro.props;
@@ -19,7 +20,10 @@ const { Content } = await render(post.entry);
         {draft && <span>{language === 'es' ? 'Borrador' : 'Draft'}</span>}
       </div>
       <h1>{titleEmphasis ? <>{title.slice(0, -titleEmphasis.length)}<em>{titleEmphasis}</em></> : title}</h1>
-      <time class="post-date" datetime={date}>{dateLabel}</time>
+      <div class="post-meta">
+        <time class="post-date" datetime={date}>{dateLabel}</time>
+        {!draft && <LikeButton {language} slug={post.slug} compact />}
+      </div>
     </header>
     <div class="prose">
       <Content />
@@ -27,8 +31,11 @@ const { Content } = await render(post.entry);
     <ul class="post-tags" role="list">
       {tags.map((tag) => <li>{tag}</li>)}
     </ul>
-    <a class="all-posts" href={routes[language].blog}>
-      {language === 'es' ? 'Todos los artículos' : 'All posts'}<Icon name="arrow" />
-    </a>
+    <div class="post-footer">
+      {!draft && <LikeButton {language} slug={post.slug} />}
+      <a class="all-posts" href={routes[language].blog}>
+        {language === 'es' ? 'Todos los artículos' : 'All posts'}<Icon name="arrow" />
+      </a>
+    </div>
   </article>
 </Site>

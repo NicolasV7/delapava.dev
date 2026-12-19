@@ -1,4 +1,6 @@
 import { securityHeaders } from './security-headers.js';
+import { handleLikes } from './likes.js';
+export { PostLikes } from './likes.js';
 
 function redirect(url, status, location, extraHeaders = {}) {
   const headers = { ...securityHeaders, ...extraHeaders, Location: location };
@@ -48,6 +50,8 @@ export default {
     if (url.hostname === 'delapava-dev.xz5zcpvkdr.workers.dev') {
       return redirect(url, 308, `https://delapava.dev${url.pathname}${url.search}`);
     }
+
+    if (url.pathname.startsWith('/api/likes/')) return handleLikes(request, env, url);
 
     if ((request.method === 'GET' || request.method === 'HEAD') && url.pathname === '/') {
       const languages = (request.headers.get('Accept-Language') || '')
