@@ -4,16 +4,16 @@
   align-items: baseline;
 }
 .blog-heading { margin-block: var(--section) calc(var(--section) * .75); align-items: center; }
-.blog-heading p, .article header p {
+.blog-heading p {
+  max-width: 27em;
   font-size: clamp(1.1rem, 1.65vw, 1.32rem);
   line-height: 1.48;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
-.blog-heading p { max-width: 27em; text-wrap: balance; }
 .posts { margin: 0; padding: 0; list-style: none; }
 .posts li { border-top: 1px solid var(--line); }
 .posts a { padding-block: clamp(1.6rem, 3vw, 2.45rem); text-decoration: none; }
-.posts time, .byline { color: var(--secondary); font: .875rem/1.5 var(--mono); }
+.posts time, .post-nav { color: var(--secondary); font: .875rem/1.5 var(--mono); }
 .posts h2 { font-size: clamp(1.65rem, 2.7vw, 2.15rem); letter-spacing: -.032em; line-height: 1.16; }
 .posts p { max-width: 38em; margin-top: .65rem; color: var(--text); text-wrap: pretty; }
 .posts .icon { justify-self: end; width: 1.25em; height: 1.25em; color: var(--secondary); }
@@ -21,24 +21,105 @@
 .compact a { padding-block: 1.25rem; }
 .compact h3 { font-weight: 500; }
 .compact li:last-child a { padding-bottom: .35rem; }
-.article { max-width: 42rem; margin-inline: auto; padding-top: clamp(2.6rem, 5vw, 4.5rem); }
-.byline { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.35rem; font-size: .85rem; }
-.byline a { margin-right: auto; }
-.byline a .icon { margin-inline: 0 .45rem; transform: rotate(180deg); }
-.article h1 { margin-block: 1.65rem 1.25rem; font-size: clamp(2.35rem, 5.2vw, 3.9rem); }
+.article { max-width: 42rem; margin-inline: auto; padding-top: clamp(2rem, 4.6vw, 4rem); }
+.post-nav, .post-tags { display: flex; flex-wrap: wrap; align-items: baseline; }
+.post-nav { justify-content: space-between; font-size: .8125rem; }
+.post-nav .icon { margin-inline: 0 .45rem; transform: rotate(180deg); }
+.article h1 {
+  margin-block: 1.5rem 1rem;
+  font: 700 clamp(2rem, 4.6vw, 3.2rem)/1.08 var(--grotesk);
+  letter-spacing: -.043em;
+}
+.article h1 em { font: italic 1.15em/1 var(--book); letter-spacing: -.05em; }
+.post-date { display: block; color: var(--secondary); font: .875rem/1.5 var(--mono); }
 .prose {
   margin-block: 2rem;
   padding-block: 2rem;
   border-block: 1px solid var(--line);
   overflow-wrap: anywhere;
-  font-size: clamp(1.05rem, 1.5vw, 1.15rem);
-  line-height: 1.65;
+  font: clamp(1.1rem, 1.6vw, 1.2rem)/1.65 var(--grotesk);
 }
+.prose :where(pre, blockquote, ul) { margin: 0; }
 .prose > * + * { margin-top: 1.1em; }
-.prose h2 { font-size: 1.7em; margin-top: 1.4em; letter-spacing: -.03em; }
+.prose > p { text-wrap: pretty; }
+.prose > p:first-child {
+  color: var(--ink);
+  font: clamp(1.34rem, 1rem + .8vw, 1.67rem)/1.38 var(--book);
+  letter-spacing: -.015em;
+}
+.prose h2 {
+  font: 700 clamp(1.55rem, 1.25rem + .85vw, 2rem)/1.16 var(--grotesk);
+  margin-top: 1.45em;
+  letter-spacing: -.03em;
+  scroll-margin-top: 1em;
+}
 .prose h2 + p { margin-top: .65em; }
+.prose strong { color: var(--ink); }
+.prose mark {
+  color: var(--ink);
+  background: linear-gradient(transparent 74%, color-mix(in srgb, var(--cluster) 27%, transparent) 74%);
+}
+.prose a[href] { text-decoration-color: var(--secondary); }
+.prose a[href]:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.prose blockquote {
+  border-left: 2px solid var(--cluster);
+  padding: .2em 0 .2em 1em;
+  color: var(--text);
+  font-size: .91em;
+  line-height: 1.55;
+}
 .prose code { font: .88em/1.55 var(--mono); letter-spacing: 0; color: var(--ink); }
-.prose pre { padding: 1em 1.2em; background: var(--hover); white-space: pre-wrap; }
+.prose :not(pre) > code { background: var(--hover); padding: .1em .3em; border-radius: .2em; }
+.prose pre {
+  background: color-mix(in srgb, var(--hover) 65%, var(--paper));
+  padding: 1.1rem 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  white-space: pre-wrap;
+  tab-size: 2;
+}
+.prose pre[data-language]::before {
+  content: attr(data-language);
+  display: block;
+  margin-bottom: .85rem;
+  color: var(--secondary);
+  font: .72rem/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.prose pre.language-shell-session::before { content: 'Terminal'; }
+.prose pre code { display: block; font-size: clamp(.8rem, 1.2vw, .94rem); }
+.prose :is(.punctuation, .operator, .comment) { color: var(--secondary); }
+.prose :is(.property, .keyword, .boolean, .shell-symbol) { color: var(--cluster); }
+.prose :is(.string, .output) { color: var(--ink); }
+.prose pre.language-json { background: var(--json-bg); }
+.prose .language-json .property { color: var(--json-key); }
+.prose .language-json .string { color: var(--json-string); }
+.prose .language-json :is(.boolean, .number) { color: var(--json-literal); }
+.prose .language-json .null { color: var(--json-null); }
+.prose .language-json :is(.punctuation, .operator) { color: var(--json-symbol); }
+.prose ul { padding-left: 1.2em; font-size: .91em; }
+.prose li::marker { color: var(--secondary); }
+.prose li + li { margin-top: .5em; }
+.prose video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: #000;
+}
+.post-tags {
+  color: var(--secondary);
+  font: .84rem/1.6 var(--mono);
+  overflow: clip;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+  gap: .45rem 1.2rem;
+}
+.post-tags li { position: relative; }
+.post-tags li + li::before { content: '·'; position: absolute; left: -.85rem; }
 .all-posts { display: inline-flex; gap: .35em; align-items: center; }
 @media (max-width: 720px) {
   .blog-heading { display: block; margin-block: 2.75rem 2rem; }
@@ -46,9 +127,10 @@
   .posts a { grid-template-columns: 1fr 2rem; row-gap: .55rem; }
   .posts div { grid-column: 1 / -1; }
   .posts .icon { grid-area: 1 / 2; }
-  .posts time, .byline { font-size: .8rem; }
-  .byline { column-gap: 1rem; }
+  .posts time, .post-nav, .post-date { font-size: .8rem; }
+  .article h1 { font-size: clamp(1.9rem, 8.85vw, 3.1rem); margin-block: 1.2rem .9rem; }
   .prose { padding-block: 1.5rem; margin-block: 1.5rem; }
-  .prose pre { font-size: clamp(.88rem, 3.9vw, 1rem); padding: 1rem .85rem; }
+  .prose pre { padding: 1rem .85rem; }
+  .post-tags { font-size: .77rem; }
   .compact h3 { text-wrap: balance; }
 }

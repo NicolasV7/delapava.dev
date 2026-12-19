@@ -11,9 +11,17 @@
   --underline: #676a63;
   --hover: #242522;
   --cluster: #93cace;
+  --json-bg: #101316;
+  --json-key: #2ecaff;
+  --json-string: #56f586;
+  --json-literal: #ff9c32;
+  --json-null: #ff5dc8;
+  --json-symbol: #c58aff;
   --dots: #535650;
   --shade: rgb(0 0 0 / 65%);
   --serif: 'Times New Roman', Times, 'Liberation Serif', serif;
+  --book: 'Charter', 'Bitstream Charter', 'Iowan Old Style', Georgia, serif;
+  --grotesk: 'Avenir Next', 'Lato', 'Segoe UI', system-ui, sans-serif;
   --sans: 'Helvetica Neue', Arial, sans-serif;
   --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   --gutter: clamp(1.25rem, 6vw, 5rem);

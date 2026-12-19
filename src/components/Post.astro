@@ -7,21 +7,26 @@ import Icon from './Icon.astro';
 
 interface Props { language: Language; post: Post }
 const { language, post } = Astro.props;
-const { title, date, description, tags } = post.entry.data;
+const { title, titleEmphasis, date, description, tags, draft } = post.entry.data;
+const dateLabel = new Intl.DateTimeFormat(language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date));
 const { Content } = await render(post.entry);
 ---
 <Site {language} page="blog" {post} {title} {description}>
   <article class="article">
     <header>
-      <div class="byline">
+      <div class="post-nav">
         <a href={routes[language].blog}><Icon name="arrow" />Blog</a>
-        <time datetime={date}>{post.dateLabel}</time>
-        <span>{tags.join(' · ')}</span>
+        {draft && <span>{language === 'es' ? 'Borrador' : 'Draft'}</span>}
       </div>
-      <h1>{title}</h1>
-      <p>{description}</p>
+      <h1>{titleEmphasis ? <>{title.slice(0, -titleEmphasis.length)}<em>{titleEmphasis}</em></> : title}</h1>
+      <time class="post-date" datetime={date}>{dateLabel}</time>
     </header>
-    <div class="prose"><Content /></div>
+    <div class="prose">
+      <Content />
+    </div>
+    <ul class="post-tags" role="list">
+      {tags.map((tag) => <li>{tag}</li>)}
+    </ul>
     <a class="all-posts" href={routes[language].blog}>
       {language === 'es' ? 'Todos los artículos' : 'All posts'}<Icon name="arrow" />
     </a>

@@ -1,8 +1,8 @@
 import { getCollection } from 'astro:content';
 import type { Language } from '../content/landing';
 
-export async function publishedPosts(language: Language) {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+async function postsFor(language: Language, includeDrafts = false) {
+  const posts = await getCollection('blog', ({ data }) => !data.draft || includeDrafts);
   const ids = new Set(posts.map(({ id }) => id));
   const formatter = new Intl.DateTimeFormat(language, {
     day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
@@ -19,9 +19,14 @@ export async function publishedPosts(language: Language) {
     });
 }
 
-export type Post = Awaited<ReturnType<typeof publishedPosts>>[number];
+export const publishedPosts = (language: Language) => postsFor(language);
+export type Post = Awaited<ReturnType<typeof postsFor>>[number];
+
+export const cardKey = (language: Language, post?: Post) =>
+  `${language}/blog${post ? '/' + post.slug : ''}`;
 
 export async function postPaths(language: Language) {
-  const posts = await publishedPosts(language);
+  // Drafts have a direct local URL but never appear in the homepage or blog index.
+  const posts = await postsFor(language, import.meta.env.DEV || import.meta.env.MODE === 'draft');
   return posts.map((post) => ({ params: { slug: post.slug }, props: { post, language } }));
 }
